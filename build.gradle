@@ -1,41 +1,13 @@
-plugins {
-    id 'java'
-    id 'application'
+plugins{
+ id 'application'
 }
+ repositories {
+     mavenCentral()
+ }
+ dependencies {
+     testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
+ }
+ application {
+     mainClass = 'org.example.Main'
+ }
 
-group = 'org.example'
-version = '1.0-SNAPSHOT'
-
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    // JUnit BOM for version management
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    // JUnit Jupiter API
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    // JUnit platform launcher (runtime)
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
-
-application {
-    mainClass = 'org.example.Main'
-}
-
-// Task to copy static website files into the docs folder
-tasks.register('prepareDocs', Copy) {
-    description = 'Copies HTML, CSS, JS, and image files to the docs folder.'
-    group = 'documentation'
-
-    from('src/test/resources/website') {
-        include '**/*.html', '**/*.css', '**/*.js',
-                '**/*.png', '**/*.jpg', '**/*.jpeg', '**/*.gif', '**/*.svg'
-    }
-
-    into("$rootDir/docs")
-}
-
-test {
-    useJUnitPlatform()
-}
